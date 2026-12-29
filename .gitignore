@@ -11,3 +11,6 @@ Gemfile.lock
 .DS_Store
 *.sqlite3
 *.sqlite3-*
+*.gem
+/pkg/
+/railigent-0.1.0/
