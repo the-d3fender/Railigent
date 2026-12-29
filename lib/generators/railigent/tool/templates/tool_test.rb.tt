@@ -1,0 +1,12 @@
+# frozen_string_literal: true
+
+require "test_helper"
+
+class <%= tool_class_name %>Test < ActiveSupport::TestCase
+  test "validates schema and executes cleanly" do
+    tool = <%= tool_class_name %>.new
+    result = tool.call(query: "sample")
+
+    assert_equal({ query: "sample" }, result)
+  end
+end

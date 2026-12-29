@@ -1,0 +1,20 @@
+# frozen_string_literal: true
+
+class <%= tool_class_name %> < Railigent::Tool::Base
+  tool_name :<%= normalized_file_name %>
+  description "<%= tool_description %>"
+
+  param :query, type: :string, required: true, description: "Input query"
+  timeout <%= options[:timeout] %>
+<% if options[:permission] -%>
+  permission :<%= options[:permission] %>
+<% end -%>
+<% if options[:requires_approval] -%>
+  requires_approval true
+<% end -%>
+
+  def call(query:)
+    # Implement your safe, deterministic tool behavior here.
+    { query: query }
+  end
+end

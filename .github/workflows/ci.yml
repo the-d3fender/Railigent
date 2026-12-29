@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby 4.1
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.1"
+          bundler-cache: true
+
+      - name: Run Minitest suite (offline, no paid AI APIs)
+        run: bundle exec rake test
+
+      - name: Verify Zeitwerk eager loading without Active Record
+        run: bundle exec ruby -Ilib -e 'require "railigent"; Railigent.loader.eager_load; puts "OK"'
+
+      - name: Verify Zeitwerk eager loading with Active Record
+        run: bundle exec ruby -Ilib -e 'require "active_record"; require "railigent"; Railigent.loader.eager_load; puts "OK"'
+
+      - name: Run offline examples
+        run: |
+          bundle exec ruby examples/support_agent.rb
+          bundle exec ruby examples/multi_agent_workflow.rb
+
+      - name: Verify gem builds cleanly
+        run: gem build railigent.gemspec

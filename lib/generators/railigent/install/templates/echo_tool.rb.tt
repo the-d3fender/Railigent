@@ -1,0 +1,13 @@
+# frozen_string_literal: true
+
+class EchoTool < Railigent::Tool::Base
+  tool_name :echo
+  description "Echoes back a short text string for verifying tool execution."
+
+  param :message, type: :string, required: true, description: "Message to echo"
+  timeout 5
+
+  def call(message:)
+    { echoed: message, timestamp: Time.now.utc.iso8601 }
+  end
+end

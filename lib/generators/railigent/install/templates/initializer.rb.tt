@@ -1,0 +1,35 @@
+# frozen_string_literal: true
+
+Railigent.configure do |config|
+  # Default AI provider (:ollama, :openai, :anthropic, :gemini, :mock, or custom).
+  # Ollama runs locally and requires no paid API subscription.
+  config.default_provider = :<%= options[:provider] %>
+  config.default_model = "<%= options[:model] %>"
+
+  # Execution safety budgets
+  config.max_iterations = 10
+  config.max_tool_calls = 25
+  config.timeout = 60
+  config.open_timeout = 10
+  config.max_retries = 2
+
+  # Persistence mode: :none (stateless), :in_memory, or :active_record
+  config.persistence = <%= options[:skip_migrations] ? ":none" : ":active_record" %>
+
+  # Security & observability defaults:
+  # Never log prompts or sensitive tool arguments unless explicitly enabled.
+  config.log_prompts = false
+
+  # Provider configuration (never hardcode API keys; use ENV or Rails credentials):
+  config.configure_provider(:ollama, base_url: ENV.fetch("OLLAMA_HOST", "http://localhost:11434"))
+  # config.configure_provider(:openai, api_key: Rails.application.credentials.dig(:railigent, :openai_api_key))
+  # config.configure_provider(:anthropic, api_key: Rails.application.credentials.dig(:railigent, :anthropic_api_key))
+  # config.configure_provider(:gemini, api_key: Rails.application.credentials.dig(:railigent, :gemini_api_key))
+
+  # Optional cost estimation (USD per 1M tokens)
+  # config.cost_per_million_tokens["gpt-4o-mini"] = { input: 0.15, output: 0.60 }
+
+  # Optional global authorization and human-in-the-loop approval handlers:
+  # config.authorization_handler = ->(tool:, arguments:, actor:, agent:) { actor.present? }
+  # config.approval_handler = ->(tool:, arguments:, actor:, agent:) { false }
+end

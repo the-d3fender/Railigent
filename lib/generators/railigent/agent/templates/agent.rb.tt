@@ -1,0 +1,12 @@
+# frozen_string_literal: true
+
+class <%= agent_class_name %> < Railigent::Agent
+<% if options[:provider] -%>
+  provider :<%= options[:provider] %>
+<% end -%>
+  model "<%= options[:model] %>"
+  instructions "You are a helpful <%= normalized_file_name.tr('_', ' ') %> agent."
+<% options[:tools].each do |tool_name| -%>
+  tool :<%= tool_name %>
+<% end -%>
+end

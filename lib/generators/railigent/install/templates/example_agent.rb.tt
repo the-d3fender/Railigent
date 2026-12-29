@@ -1,0 +1,7 @@
+# frozen_string_literal: true
+
+class ExampleAgent < Railigent::Agent
+  model "<%= options[:model] %>"
+  instructions "You are a helpful Railigent example assistant. Keep answers concise."
+  tool :echo
+end
