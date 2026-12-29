@@ -1,5 +1,5 @@
 # Railigent
-[![Gem Version](https://img.shields.io/badge/gem-railigent%20v0.1.0-red)](https://rubygems.org/gems/railigent)
+[![Gem Version](https://img.shields.io/gem/v/railigent?label=railigent%20latest&logo=rubygems&logoColor=white&color=red)](https://rubygems.org/gems/railigent)
 ![Ruby 4.1.0](https://img.shields.io/badge/ruby-4.1.0-CC342D)
 [![Rails](https://img.shields.io/badge/rails%20%7C%208.x-D30001)](https://rubyonrails.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.txt)
