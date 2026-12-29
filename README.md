@@ -1,4 +1,8 @@
 # Railigent
+[![Gem Version](https://img.shields.io/badge/gem-rails__guard%20v0.1.0-red)](https://rubygems.org/gems/railigent)
+![Ruby 4.1.0](https://img.shields.io/badge/ruby-4.1.0-CC342D)
+[![Rails](https://img.shields.io/badge/rails%20%7C%208.x-D30001)](https://rubyonrails.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.txt)
 
 <p align="center">
   <img src="docs/assets/railigent.png" alt="Railigent" width="600" />
